@@ -1,0 +1,103 @@
+name: Update LAC data
+
+on:
+  schedule:
+    # Weekly, Monday 21:17 UTC (Tuesday 06:17 KST). WDI is revised a few times a year, the IMF WEO in April
+    # and October, and the FX and TiVA streams follow the jinawinwin/FRED_Exchange and OECD_TiVA_GVC repos.
+    # Data are committed and the dashboard redeployed only when values change.
+    - cron: "17 21 * * 1"
+  workflow_dispatch: {}
+  push:
+    branches: [main]
+    paths:
+      - "scripts/**"
+      - "config/**"
+      - "docs/**"
+      - "requirements.txt"
+      - ".github/workflows/update-lac.yml"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: update-lac
+  cancel-in-progress: false
+
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    outputs:
+      changed: ${{ steps.commit.outputs.changed }}
+    steps:
+      - uses: actions/checkout@v6
+
+      - uses: actions/setup-python@v6
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: World Bank WDI (macro, structure, trade, investment, fx, society)
+        run: python scripts/fetch_wdi.py --source auto
+
+      - name: IMF World Economic Outlook
+        run: python scripts/fetch_weo.py
+        continue-on-error: true
+
+      - name: Exchange rates (FRED_Exchange and BIS)
+        run: python scripts/fetch_fx.py
+        continue-on-error: true
+
+      - name: OECD TiVA (OECD_TiVA_GVC)
+        run: python scripts/import_tiva.py
+        continue-on-error: true
+
+      - name: Panel, aggregates and dashboard data
+        run: |
+          python scripts/build_panel.py
+          python scripts/build_dashboard.py
+
+      - name: Commit changes
+        id: commit
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add data docs/data
+          # timestamps alone do not count as a change
+          if git diff --cached --quiet -- data docs/data ':!data/metadata.json' ':!docs/data/meta.json'; then
+            echo "No data changes to commit."
+            git reset -q
+            echo "changed=false" >> "$GITHUB_OUTPUT"
+          else
+            git commit -m "Update LAC data $(date -u +%F)"
+            git push || (git pull --rebase origin main && git push)
+            echo "changed=true" >> "$GITHUB_OUTPUT"
+          fi
+
+  deploy:
+    needs: update
+    # Scheduled runs redeploy only when data changed; pushes and manual runs always redeploy.
+    if: needs.update.outputs.changed == 'true' || github.event_name != 'schedule'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: main
+
+      - uses: actions/upload-pages-artifact@v5
+        with:
+          path: docs
+
+      - id: deployment
+        uses: actions/deploy-pages@v4

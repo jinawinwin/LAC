@@ -1,0 +1,54 @@
+{
+ "streams": {
+  "wdi": {
+   "fetched_at": "2026-11-28T04:41:05+00:00",
+   "source": "Open Numbers WDI mirror on GitHub",
+   "source_url": "https://github.com/open-numbers/ddf--open_numbers--world_development_indicators",
+   "indicators": 56,
+   "failed": []
+  },
+  "fx_fred": {
+   "fetched_at": "2026-11-28T04:43:20+00:00",
+   "source": "jinawinwin/FRED_Exchange (FRED H.10)",
+   "source_url": "https://github.com/jinawinwin/FRED_Exchange",
+   "files": {
+    "fred_daily.csv": {
+     "rows": 8285,
+     "first": "1993-11-08",
+     "last": "2026-11-20"
+    },
+    "fred_monthly.csv": {
+     "rows": 397,
+     "first": "1993-11",
+     "last": "2026-11"
+    },
+    "fred_annual.csv": {
+     "rows": 34,
+     "first": "1993",
+     "last": "2026"
+    }
+   }
+  },
+  "tiva": {
+   "fetched_at": "2026-11-28T04:51:42+00:00",
+   "source": "jinawinwin/OECD_TiVA_GVC (OECD TiVA)",
+   "source_url": "https://github.com/jinawinwin/OECD_TiVA_GVC",
+   "edition": 2025,
+   "oecd_fetched_at": "2026-11-08T23:07:23+00:00",
+   "years": [
+    1995,
+    2022
+   ],
+   "economies": [
+    "ARG",
+    "BRA",
+    "CHL",
+    "COL",
+    "CRI",
+    "MEX",
+    "PER"
+   ]
+  }
+ },
+ "updated_at": "2026-11-28T04:51:42+00:00"
+}

@@ -1,0 +1,57 @@
+key,stream,code,label_ko,label_en,unit_ko,unit_en,agg,num,den,mult,decimals,scale
+gdp_usd,macro,NY.GDP.MKTP.CD,GDP (명목),GDP (current US$),십억 달러,US$ bn,sum,,,,1,1e9
+gdppc_usd,macro,NY.GDP.PCAP.CD,1인당 GDP (명목),GDP per capita (current US$),달러,US$,ratio,gdp_usd,pop,1,0,1
+gdp_ppp,macro,NY.GDP.MKTP.PP.CD,GDP (PPP),"GDP, PPP (current international $)",십억 국제달러,intl$ bn,sum,,,,1,1e9
+gdppc_ppp,macro,NY.GDP.PCAP.PP.CD,1인당 GDP (PPP),"GDP per capita, PPP (current international $)",국제달러,intl$,ratio,gdp_ppp,pop,1,0,1
+gdp_const,macro,NY.GDP.MKTP.KD,GDP (2015년 불변가격),GDP (constant 2015 US$),십억 달러,US$ bn,sum,,,,1,1e9
+gdp_growth,macro,NY.GDP.MKTP.KD.ZG,실질 GDP 성장률,GDP growth (annual %),%,%,growth,gdp_const,,,1,1
+gdppc_growth,macro,NY.GDP.PCAP.KD.ZG,1인당 실질 GDP 성장률,GDP per capita growth (annual %),%,%,none,,,,1,1
+inflation,macro,FP.CPI.TOTL.ZG,소비자물가 상승률,"Inflation, consumer prices (annual %)",%,%,none,,,,1,1
+pop,macro,SP.POP.TOTL,인구,Population,백만 명,million,sum,,,,1,1e6
+unemp,macro,SL.UEM.TOTL.ZS,실업률 (ILO 추정),"Unemployment, total (% of labour force, modelled ILO estimate)",%,%,none,,,,1,1
+gcf_gdp,macro,NE.GDI.TOTL.ZS,총자본형성 비중,Gross capital formation (% of GDP),GDP 대비 %,% of GDP,none,,,,1,1
+cab_gdp,macro,BN.CAB.XOKA.GD.ZS,경상수지,Current account balance (% of GDP),GDP 대비 %,% of GDP,none,,,,1,1
+govdebt_gdp,macro,GC.DOD.TOTL.GD.ZS,중앙정부 부채,"Central government debt, total (% of GDP)",GDP 대비 %,% of GDP,none,,,,1,1
+reserves,macro,FI.RES.TOTL.CD,외환보유액 (금 포함),"Total reserves including gold (current US$)",십억 달러,US$ bn,sum,,,,1,1e9
+mva_usd,structure,NV.IND.MANF.CD,제조업 부가가치,"Manufacturing, value added (current US$)",십억 달러,US$ bn,sum,,,,1,1e9
+mva_gdp,structure,NV.IND.MANF.ZS,제조업 부가가치 비중,"Manufacturing, value added (% of GDP)",GDP 대비 %,% of GDP,ratio,mva_usd,gdp_usd,100,1,1
+mva_const,structure,NV.IND.MANF.KD,제조업 부가가치 (2015년 불변가격),"Manufacturing, value added (constant 2015 US$)",십억 달러,US$ bn,sum,,,,1,1e9
+mva_growth,structure,NV.IND.MANF.KD.ZG,제조업 실질 성장률,"Manufacturing, value added (annual % growth)",%,%,growth,mva_const,,,1,1
+mht_share,structure,NV.MNF.TECH.ZS.UN,중고위기술 제조업 비중,Medium and high-tech manufacturing value added (% of manufacturing value added),제조업 부가가치 대비 %,% of MVA,none,,,,1,1
+agr_gdp,structure,NV.AGR.TOTL.ZS,농림어업 부가가치 비중,"Agriculture, forestry and fishing, value added (% of GDP)",GDP 대비 %,% of GDP,none,,,,1,1
+ind_gdp,structure,NV.IND.TOTL.ZS,산업(건설 포함) 부가가치 비중,"Industry (including construction), value added (% of GDP)",GDP 대비 %,% of GDP,none,,,,1,1
+srv_gdp,structure,NV.SRV.TOTL.ZS,서비스업 부가가치 비중,"Services, value added (% of GDP)",GDP 대비 %,% of GDP,none,,,,1,1
+rents_gdp,structure,NY.GDP.TOTL.RT.ZS,천연자원 지대,Total natural resources rents (% of GDP),GDP 대비 %,% of GDP,none,,,,1,1
+ind_empl,structure,SL.IND.EMPL.ZS,산업 고용 비중,"Employment in industry (% of total employment, modelled ILO estimate)",총고용 대비 %,% of employment,none,,,,1,1
+trade_gdp,trade,NE.TRD.GNFS.ZS,무역 개방도,Trade (% of GDP),GDP 대비 %,% of GDP,none,,,,1,1
+exp_gs,trade,NE.EXP.GNFS.CD,재화·서비스 수출,Exports of goods and services (current US$),십억 달러,US$ bn,sum,,,,1,1e9
+imp_gs,trade,NE.IMP.GNFS.CD,재화·서비스 수입,Imports of goods and services (current US$),십억 달러,US$ bn,sum,,,,1,1e9
+exp_gdp,trade,NE.EXP.GNFS.ZS,수출 비중,Exports of goods and services (% of GDP),GDP 대비 %,% of GDP,ratio,exp_gs,gdp_usd,100,1,1
+mexp,trade,TX.VAL.MRCH.CD.WT,상품 수출,Merchandise exports (current US$),십억 달러,US$ bn,sum,,,,1,1e9
+mimp,trade,TM.VAL.MRCH.CD.WT,상품 수입,Merchandise imports (current US$),십억 달러,US$ bn,sum,,,,1,1e9
+x_food,trade,TX.VAL.FOOD.ZS.UN,식료품 수출 비중,Food exports (% of merchandise exports),상품 수출 대비 %,% of merchandise exports,none,,,,1,1
+x_agri,trade,TX.VAL.AGRI.ZS.UN,농업 원자재 수출 비중,Agricultural raw materials exports (% of merchandise exports),상품 수출 대비 %,% of merchandise exports,none,,,,1,1
+x_fuel,trade,TX.VAL.FUEL.ZS.UN,연료 수출 비중,Fuel exports (% of merchandise exports),상품 수출 대비 %,% of merchandise exports,none,,,,1,1
+x_ores,trade,TX.VAL.MMTL.ZS.UN,광석·금속 수출 비중,Ores and metals exports (% of merchandise exports),상품 수출 대비 %,% of merchandise exports,none,,,,1,1
+x_manf,trade,TX.VAL.MANF.ZS.UN,제조품 수출 비중,Manufactures exports (% of merchandise exports),상품 수출 대비 %,% of merchandise exports,none,,,,1,1
+x_ict,trade,TX.VAL.ICTG.ZS.UN,ICT 상품 수출 비중,ICT goods exports (% of total goods exports),상품 수출 대비 %,% of goods exports,none,,,,1,1
+hitech_share,trade,TX.VAL.TECH.MF.ZS,첨단기술 수출 비중,High-technology exports (% of manufactured exports),제조품 수출 대비 %,% of manufactured exports,none,,,,1,1
+hitech_usd,trade,TX.VAL.TECH.CD,첨단기술 수출,High-technology exports (current US$),십억 달러,US$ bn,sum,,,,2,1e9
+tariff_wm,trade,TM.TAX.MRCH.WM.AR.ZS,가중평균 실행관세율,"Tariff rate, applied, weighted mean, all products (%)",%,%,none,,,,1,1
+tariff_sm,trade,TM.TAX.MRCH.SM.AR.ZS,단순평균 실행관세율,"Tariff rate, applied, simple mean, all products (%)",%,%,none,,,,1,1
+fdi_in,investment,BX.KLT.DINV.CD.WD,외국인직접투자 순유입,"Foreign direct investment, net inflows (BoP, current US$)",십억 달러,US$ bn,sum,,,,1,1e9
+fdi_in_gdp,investment,BX.KLT.DINV.WD.GD.ZS,FDI 순유입 비중,"Foreign direct investment, net inflows (% of GDP)",GDP 대비 %,% of GDP,ratio,fdi_in,gdp_usd,100,1,1
+fdi_out,investment,BM.KLT.DINV.CD.WD,해외직접투자 순유출,"Foreign direct investment, net outflows (BoP, current US$)",십억 달러,US$ bn,sum,,,,1,1e9
+fdi_out_gdp,investment,BM.KLT.DINV.WD.GD.ZS,FDI 순유출 비중,"Foreign direct investment, net outflows (% of GDP)",GDP 대비 %,% of GDP,ratio,fdi_out,gdp_usd,100,1,1
+remit_usd,investment,BX.TRF.PWKR.CD.DT,개인송금 수취,"Personal remittances, received (current US$)",십억 달러,US$ bn,sum,,,,1,1e9
+remit_gdp,investment,BX.TRF.PWKR.DT.GD.ZS,개인송금 수취 비중,"Personal remittances, received (% of GDP)",GDP 대비 %,% of GDP,ratio,remit_usd,gdp_usd,100,1,1
+extdebt_gni,investment,DT.DOD.DECT.GN.ZS,대외채무,External debt stocks (% of GNI),GNI 대비 %,% of GNI,none,,,,1,1
+fx_official,fx,PA.NUS.FCRF,공식 환율 (연평균),"Official exchange rate (LCU per US$, period average)",달러당 자국통화,LCU per US$,none,,,,2,1
+reer,fx,PX.REX.REER,실질실효환율 지수,Real effective exchange rate index (2010 = 100),2010=100,2010 = 100,none,,,,1,1
+ppp_conv,fx,PA.NUS.PPP,PPP 환산계수,"PPP conversion factor, GDP (LCU per international $)",국제달러당 자국통화,LCU per intl$,none,,,,2,1
+gini,society,SI.POV.GINI,지니계수,Gini index,지수,index,none,,,,1,1
+poverty,society,SI.POV.DDAY,극빈층 비율 (국제빈곤선),Poverty headcount ratio at the international poverty line (% of population),인구 대비 %,% of population,none,,,,1,1
+internet,society,IT.NET.USER.ZS,인터넷 이용률,Individuals using the Internet (% of population),인구 대비 %,% of population,none,,,,1,1
+renew_elec,society,EG.ELC.RNEW.ZS,재생에너지 발전 비중,Renewable electricity output (% of total electricity output),발전량 대비 %,% of electricity output,none,,,,1,1
+rd_gdp,society,GB.XPD.RSDV.GD.ZS,연구개발비 비중,Research and development expenditure (% of GDP),GDP 대비 %,% of GDP,none,,,,2,1
+lpi,society,LP.LPI.OVRL.XQ,물류성과지수,"Logistics performance index, overall (1 = low to 5 = high)",점수,score,none,,,,2,1

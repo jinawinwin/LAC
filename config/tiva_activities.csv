@@ -1,0 +1,25 @@
+code,name_ko,name_en
+_T,전 산업,All industries
+A,농림어업,"Agriculture, forestry & fishing"
+B,광업,Mining & quarrying
+C,제조업,Manufacturing
+GTT,서비스업,Services
+C10T12,식품·음료·담배,"Food, beverages & tobacco"
+C13T15,섬유·의복·가죽,"Textiles, apparel & leather"
+C16,목재·목제품,Wood products
+C17_18,종이·인쇄,Paper & printing
+C19,코크스·석유정제품,Coke & refined petroleum
+C20,화학물질·화학제품,Chemicals
+C21,의약품,Pharmaceuticals
+C22,고무·플라스틱,Rubber & plastics
+C23,비금속광물제품,Non-metallic minerals
+C241_2431,1차 철강,Basic iron & steel
+C242_2432,1차 비철금속,Basic precious & non-ferrous metals
+C25,금속가공제품,Fabricated metal products
+C26,컴퓨터·전자·광학기기,"Computers, electronics & optical"
+C27,전기장비,Electrical equipment
+C28,기타 기계·장비,Machinery n.e.c.
+C29,자동차·트레일러,Motor vehicles
+C301,선박 건조,Shipbuilding
+C302T309,기타 운송장비,Other transport equipment
+C31T33,가구·기타 제조·수리,"Furniture, other manufacturing & repair"

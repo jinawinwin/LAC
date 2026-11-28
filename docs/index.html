@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>중남미·카리브 거시경제 대시보드</title>
+<meta name="description" content="중남미·카리브 33개국의 GDP, 1인당 GDP, 환율, 제조업 부가가치, 무역, 투자, OECD TiVA GVC 지표를 모은 대시보드.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%232a78d6'/%3E%3Cpath d='M9 7c4 0 6 3 6 6s3 4 3 7-2 5-2 5' fill='none' stroke='white' stroke-width='3' stroke-linecap='round'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="assets/style.css">
+<script>
+  try { var t = localStorage.getItem("lac-theme"); if (t === "light" || t === "dark") document.documentElement.dataset.theme = t; } catch (e) {}
+</script>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <div>
+      <p class="eyebrow" id="eyebrow">World Bank WDI · IMF WEO · FRED · OECD TiVA</p>
+      <h1 id="title">중남미·카리브 거시경제 대시보드</h1>
+      <p class="sub" id="subtitle">…</p>
+    </div>
+    <div class="top-actions">
+      <div class="seg" role="radiogroup" aria-label="Language" id="lang-seg">
+        <button type="button" role="radio" data-lang="ko" aria-checked="true">한국어</button>
+        <button type="button" role="radio" data-lang="en" aria-checked="false">English</button>
+      </div>
+      <a class="btn" href="https://github.com/jinawinwin/LAC" id="repo-link">GitHub</a>
+      <button class="btn" id="theme-btn" type="button">테마</button>
+    </div>
+  </header>
+
+  <div class="tabs-bar">
+    <nav class="tabs" role="tablist" id="tabs" aria-label="Sections"></nav>
+    <div class="selbar" id="selbar" hidden>
+      <div class="filter">
+        <span class="filter-label" id="sel-label">비교 대상</span>
+        <div class="chips" id="chips"></div>
+        <select id="add-sel" aria-label="add"></select>
+      </div>
+      <div class="filter" id="sub-filter">
+        <span class="filter-label" id="sub-label">순위 범위</span>
+        <div class="seg" role="radiogroup" id="sub-seg"></div>
+      </div>
+    </div>
+  </div>
+
+  <main id="app" aria-live="polite">
+    <p class="loading" id="loading">자료를 불러오는 중입니다…</p>
+  </main>
+
+  <footer id="footer"></footer>
+</div>
+<script src="assets/vendor/echarts.min.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>
