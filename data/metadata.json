@@ -1,21 +1,21 @@
 {
  "streams": {
   "wdi": {
-   "fetched_at": "2026-11-28T04:41:05+00:00",
-   "source": "Open Numbers WDI mirror on GitHub",
-   "source_url": "https://github.com/open-numbers/ddf--open_numbers--world_development_indicators",
+   "fetched_at": "2026-12-05T03:31:48+00:00",
+   "source": "World Bank Indicators API",
+   "source_url": "https://api.worldbank.org/v2/",
    "indicators": 56,
    "failed": []
   },
   "fx_fred": {
-   "fetched_at": "2026-11-28T04:43:20+00:00",
+   "fetched_at": "2026-12-05T03:31:53+00:00",
    "source": "jinawinwin/FRED_Exchange (FRED H.10)",
    "source_url": "https://github.com/jinawinwin/FRED_Exchange",
    "files": {
     "fred_daily.csv": {
-     "rows": 8285,
+     "rows": 8286,
      "first": "1993-11-08",
-     "last": "2026-11-20"
+     "last": "2026-11-23"
     },
     "fred_monthly.csv": {
      "rows": 397,
@@ -30,7 +30,7 @@
    }
   },
   "tiva": {
-   "fetched_at": "2026-11-28T04:51:42+00:00",
+   "fetched_at": "2026-12-05T03:31:55+00:00",
    "source": "jinawinwin/OECD_TiVA_GVC (OECD TiVA)",
    "source_url": "https://github.com/jinawinwin/OECD_TiVA_GVC",
    "edition": 2025,
@@ -48,7 +48,25 @@
     "MEX",
     "PER"
    ]
+  },
+  "imf_weo": {
+   "fetched_at": "2026-12-05T03:31:52+00:00",
+   "source": "IMF World Economic Outlook (DataMapper API)",
+   "source_url": "https://www.imf.org/external/datamapper/",
+   "edition": "October 2026",
+   "projection_from": 2026,
+   "failed": [],
+   "rows": 14837
+  },
+  "fx_bis": {
+   "fetched_at": "2026-12-05T03:31:53+00:00",
+   "source": "BIS US dollar exchange rates (WS_XRU)",
+   "source_url": "https://data.bis.org/topics/XRU",
+   "rows": 13574,
+   "economies": 31,
+   "last": "2026-11",
+   "url": "https://stats.bis.org/api/v1/data/WS_XRU/M.AG+AR+BB+BO+BR+BS+BZ+CL+CO+CR+CU+DM+DO+EC+GD+GT+GY+HN+HT+JM+KN+LC+MX+NI+PA+PE+PY+SR+SV+TT+UY+VC+VE..A/all?format=csv&detail=dataonly&startPeriod=1990-01"
   }
  },
- "updated_at": "2026-11-28T04:51:42+00:00"
+ "updated_at": "2026-12-05T03:31:55+00:00"
 }
