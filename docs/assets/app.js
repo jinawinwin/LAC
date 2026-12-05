@@ -60,7 +60,7 @@
   let LANG = detectLang();
   const state = {
     tab: "overview", sub: "ALL", sel: [], slot: {},
-    gdpLog: false, pcMode: "ppp", fxWin: "5y", gvcIso: "MEX", gvcAct: "_T", gvcYear: null,
+    gdpLog: false, gdpMeasure: "usd", gdpCmpIso: null, pcMode: "ppp", fxWin: "5y", gvcIso: "MEX", gvcAct: "_T", gvcYear: null,
     expKey: "inflation",
   };
   let M, W, WEO, FX, TV, T = {};
@@ -425,10 +425,41 @@
   function renderGdp(p) {
     section(p, KO() ? "GDP와 성장" : "GDP and growth", KO() ? "비교 대상은 상단에서 고릅니다. 지역 집계는 회원국 인구의 90% 이상 자료가 있을 때만 표시합니다." : "Choose the series above. Aggregates are shown only when members with data hold at least 90% of the population.");
     const st = stack(p);
-    const tools = seg("gdplog", [["0", t("linear")], ["1", t("log")]], state.gdpLog ? "1" : "0");
-    const f1 = addFig(st, { id: "gdp-level", title: KO() ? "명목 GDP" : "Nominal GDP", desc: unit("gdp_usd"), tools, height: 340 });
+    const MEAS = {
+      usd: { key: "gdp_usd", ko: "명목", en: "Nominal", tko: "명목 GDP", ten: "Nominal GDP",
+        nko: "당해 가격을 그해 시장환율로 달러로 바꾼 값입니다. 물가와 환율의 변화가 모두 반영됩니다.",
+        nen: "Current prices converted at each year's market exchange rate. Reflects changes in prices and exchange rates." },
+      ppp: { key: "gdp_ppp", ko: "PPP", en: "PPP", tko: "GDP (구매력평가, PPP)", ten: "GDP at purchasing power parity (PPP)",
+        nko: "당해 가격을 구매력평가 환산계수로 국제달러로 바꾼 값입니다. 나라 간 물가 수준 차이를 보정하며, WDI의 PPP 자료는 1990년부터입니다.",
+        nen: "Current prices converted with PPP factors into international dollars. Adjusts for price-level differences across countries. WDI PPP data start in 1990." },
+      "const": { key: "gdp_const", ko: "실질 (2015년 불변)", en: "Real (constant 2015)", tko: "실질 GDP (2015년 불변가격)", ten: "Real GDP (constant 2015 US$)",
+        nko: "2015년 가격과 2015년 환율로 고정한 값입니다. 물가와 환율 변화를 걷어내 생산량의 변화만 보여 주며, 기울기가 실질 성장률에 해당합니다.",
+        nen: "Fixed at 2015 prices and exchange rates. Removes price and exchange-rate changes so the line tracks output volume, and its slope is real growth." },
+    };
+    const m = MEAS[state.gdpMeasure] || MEAS.usd;
+    const tools = seg("gdpm", Object.keys(MEAS).map((k) => [k, KO() ? MEAS[k].ko : MEAS[k].en]), state.gdpMeasure) +
+      seg("gdplog", [["0", t("linear")], ["1", t("log")]], state.gdpLog ? "1" : "0");
+    const f1 = addFig(st, { id: "gdp-level", title: KO() ? m.tko : m.ten, desc: unit(m.key), tools, height: 340,
+      note: (KO() ? m.nko : m.nen) + " " + (state.gdpLog
+        ? (KO() ? "로그 축에서는 같은 높이 차이가 같은 비율 차이를 뜻하므로, 기울기가 같으면 성장률이 같습니다." : "On the log scale equal vertical distances mean equal ratios, so parallel lines mean equal growth rates.")
+        : (KO() ? "선형 축에서는 같은 높이 차이가 같은 금액 차이를 뜻합니다." : "On the linear scale equal vertical distances mean equal absolute amounts.")) });
+    bindSeg(f1.el, "gdpm", (v) => { state.gdpMeasure = v; render(); });
     bindSeg(f1.el, "gdplog", (v) => { state.gdpLog = v === "1"; render(); });
-    lineChart(f1, "gdp-level", { x: yrs(), series: selSeries("gdp_usd"), dec: 0, log: state.gdpLog });
+    lineChart(f1, "gdp-level", { x: yrs(), series: selSeries(m.key), dec: 0, log: state.gdpLog });
+
+    // one economy, three measures
+    if (!state.gdpCmpIso || !ser("gdp_usd", state.gdpCmpIso)) state.gdpCmpIso = state.sel.find((i) => i !== "WLD") || "BRA";
+    const opts = REGION_CODES.concat(M.countries.map((c) => c.iso3), ["KOR", "CHN", "USA", "WLD"])
+      .filter((i) => ser("gdp_usd", i)).map((i) => `<option value="${i}"${i === state.gdpCmpIso ? " selected" : ""}>${esc(nm(i))}</option>`).join("");
+    const f2 = addFig(st, { id: "gdp-cmp", title: KO() ? `측정 방식 비교 (${nm(state.gdpCmpIso)})` : `Three measures compared (${nm(state.gdpCmpIso)})`,
+      desc: KO() ? "명목(십억 달러), PPP(십억 국제달러), 실질(2015년 기준 십억 달러)" : "Nominal (US$ bn), PPP (intl$ bn), real (constant 2015 US$ bn)",
+      tools: `<select id="gdp-cmp-iso" aria-label="economy">${opts}</select>` + seg("gdplog2", [["0", t("linear")], ["1", t("log")]], state.gdpLog ? "1" : "0"), height: 320,
+      note: KO() ? "세 선은 단위가 달라 수준을 직접 비교할 수 없습니다. 명목과 PPP의 간격은 나라 간 물가 수준 차이를, 명목과 실질의 간격은 그해와 2015년 사이의 물가·환율 차이를 보여 주며, 명목과 실질은 2015년에 만납니다."
+        : "The three lines use different units, so their levels are not directly comparable. The gap between nominal and PPP reflects price levels, and the gap between nominal and real reflects price and exchange-rate differences between that year and 2015, so the two lines meet in 2015." });
+    $("#gdp-cmp-iso", f2.el).addEventListener("change", (e) => { state.gdpCmpIso = e.target.value; render(); });
+    bindSeg(f2.el, "gdplog2", (v) => { state.gdpLog = v === "1"; render(); });
+    lineChart(f2, "gdp-cmp", { x: yrs(), dec: 0, log: state.gdpLog, series: Object.keys(MEAS).map((k, i) => ({
+      name: KO() ? MEAS[k].ko : MEAS[k].en, color: T.s[i], data: ser(MEAS[k].key, state.gdpCmpIso) || [] })) });
     lineChart(addFig(st, { id: "gdp-growth", title: KO() ? "실질 GDP 성장률" : "Real GDP growth", desc: "%", height: 300 }), "gdp-growth", { x: yrs(), series: selSeries("gdp_growth").map((s, i) => Object.assign(s, i === 0 ? { ref: 0 } : {})), dec: 1, suffix: "%" });
 
     const fw = addFig(st, { id: "gdp-weo", title: KO() ? "IMF WEO 실질 성장률 전망" : "IMF WEO real growth projections",
