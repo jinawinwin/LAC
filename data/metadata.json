@@ -1,14 +1,14 @@
 {
  "streams": {
   "wdi": {
-   "fetched_at": "2026-12-05T03:31:48+00:00",
+   "fetched_at": "2026-12-08T07:08:46+00:00",
    "source": "World Bank Indicators API",
    "source_url": "https://api.worldbank.org/v2/",
    "indicators": 56,
    "failed": []
   },
   "fx_fred": {
-   "fetched_at": "2026-12-05T03:31:53+00:00",
+   "fetched_at": "2026-12-08T07:08:54+00:00",
    "source": "jinawinwin/FRED_Exchange (FRED H.10)",
    "source_url": "https://github.com/jinawinwin/FRED_Exchange",
    "files": {
@@ -30,14 +30,14 @@
    }
   },
   "tiva": {
-   "fetched_at": "2026-12-05T03:31:55+00:00",
+   "fetched_at": "2026-12-08T07:08:58+00:00",
    "source": "jinawinwin/OECD_TiVA_GVC (OECD TiVA)",
    "source_url": "https://github.com/jinawinwin/OECD_TiVA_GVC",
-   "edition": 2025,
-   "oecd_fetched_at": "2026-11-08T23:07:23+00:00",
+   "edition": 2026,
+   "oecd_fetched_at": "2026-12-05T07:35:34+00:00",
    "years": [
     1995,
-    2022
+    2024
    ],
    "economies": [
     "ARG",
@@ -50,7 +50,7 @@
    ]
   },
   "imf_weo": {
-   "fetched_at": "2026-12-05T03:31:52+00:00",
+   "fetched_at": "2026-12-08T07:08:53+00:00",
    "source": "IMF World Economic Outlook (DataMapper API)",
    "source_url": "https://www.imf.org/external/datamapper/",
    "edition": "October 2026",
@@ -59,7 +59,7 @@
    "rows": 14837
   },
   "fx_bis": {
-   "fetched_at": "2026-12-05T03:31:53+00:00",
+   "fetched_at": "2026-12-08T07:08:55+00:00",
    "source": "BIS US dollar exchange rates (WS_XRU)",
    "source_url": "https://data.bis.org/topics/XRU",
    "rows": 13574,
@@ -68,5 +68,5 @@
    "url": "https://stats.bis.org/api/v1/data/WS_XRU/M.AG+AR+BB+BO+BR+BS+BZ+CL+CO+CR+CU+DM+DO+EC+GD+GT+GY+HN+HT+JM+KN+LC+MX+NI+PA+PE+PY+SR+SV+TT+UY+VC+VE..A/all?format=csv&detail=dataonly&startPeriod=1990-01"
   }
  },
- "updated_at": "2026-12-05T03:31:55+00:00"
+ "updated_at": "2026-12-08T07:08:58+00:00"
 }
